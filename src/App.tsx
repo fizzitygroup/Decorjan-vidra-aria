@@ -39,7 +39,7 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const whatsappUrl = "https://wa.me/5538991276017";
+  const whatsappUrl = `https://wa.me/5538991276017?text=${encodeURIComponent("Olá! Vim pelo site e gostaria de um orçamento.")}`;
   const instagramUrl = "https://www.instagram.com/decorjanvidracaria/";
   const mapsUrl = "https://www.google.com/maps/place/Decorjan+Vidra%C3%A7aria+Katia+cilene/data=!4m2!3m1!1s0x0:0x8b07a74aedc521a3";
 
