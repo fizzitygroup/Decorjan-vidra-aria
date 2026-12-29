@@ -104,7 +104,7 @@ function Abertura() {
             A Decorjan tem mais de 30 anos de experiência e atende a cidade, a zona rural e a região. Mande uma foto do local e peça seu orçamento.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <BotaoWhats className="min-h-14 px-4 text-base min-[360px]:text-lg sm:px-6"><IconeWhats tamanho={24} /> Pedir orçamento no WhatsApp</BotaoWhats>
+            <BotaoWhats className="min-h-14 px-2 text-base min-[360px]:px-4 min-[360px]:text-lg sm:px-6"><IconeWhats tamanho={24} /> Pedir orçamento no WhatsApp</BotaoWhats>
             <a href="#servicos" className="inline-flex min-h-11 items-center justify-center px-4 font-semibold underline underline-offset-4 hover:no-underline">Ver serviços</a>
           </div>
           <p className="mt-3 flex items-center justify-center gap-2 text-sm text-slate-100 sm:justify-start">
@@ -141,7 +141,7 @@ function Servicos() {
               <div className="flex flex-1 flex-col p-4 md:p-6">
                 <h3 className="mb-1 text-lg font-bold text-navy md:text-xl">{s.titulo}</h3>
                 <p className="mb-3 text-[0.95rem] leading-snug text-slate-700 md:mb-5 md:text-base">{s.texto}</p>
-                <BotaoWhats pedido={s.pedido} className="mt-auto min-h-11 self-start px-4 text-sm md:text-base">
+                <BotaoWhats pedido={s.pedido} className="mt-auto min-h-11 self-start px-3 text-sm min-[360px]:px-4 md:text-base">
                   <IconeWhats tamanho={18} /> {s.botao}
                 </BotaoWhats>
               </div>
@@ -209,7 +209,7 @@ function Contato() {
         <div>
           <h2 className="mb-4 text-3xl font-bold text-balance lg:text-5xl">Peça seu orçamento</h2>
           <p className="mb-6 text-lg text-slate-100">Mande uma foto do local e diga o que você precisa. A equipe da loja continua o atendimento pelo WhatsApp.</p>
-          <BotaoWhats className="min-h-14 w-full px-4 text-base min-[360px]:text-lg sm:w-auto sm:px-6"><IconeWhats tamanho={24} /> Pedir orçamento no WhatsApp</BotaoWhats>
+          <BotaoWhats className="min-h-14 w-full px-2 text-base min-[360px]:px-4 min-[360px]:text-lg sm:w-auto sm:px-6"><IconeWhats tamanho={24} /> Pedir orçamento no WhatsApp</BotaoWhats>
         </div>
         <ul className="space-y-5 text-lg">
           <li className="flex gap-3">
