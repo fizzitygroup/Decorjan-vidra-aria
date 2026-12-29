@@ -1,417 +1,306 @@
-import { useState, useEffect } from 'react';
-import {
-  MessageCircle,
-  Instagram,
-  MapPin,
-  Clock,
-  ChevronRight,
-  CheckCircle2,
-  Menu,
-  X,
-  Maximize,
-  Layout,
-  ShieldCheck,
-  Sparkles,
-  ArrowRight,
-  Phone
-} from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import imgBox from './assets/box.png';
-import imgEspelho from './assets/espelho.png';
-import imgSacada from './assets/sacada.png';
-import imgPorta from './assets/porta.png';
-import imgDivisoria from './assets/divisoria.png';
-import imgFachada from './assets/fachada.png';
-import imgGc from './assets/gc.png';
-import imgPvc from './assets/pvc.png';
-import imgPersiana from './assets/persiana.png';
+import { useEffect, useState, type ReactNode } from 'react';
+import { ChevronDown, Clock, Instagram, MapPin, Menu, Phone, X } from 'lucide-react';
+import { duvidas, loja, motivos, passos, servicos, whatsapp } from './dados';
+import portaAlta from './assets/porta-alta.webp';
+import boxAlta from './assets/box-alta.webp';
 
-// SEO Keywords for Janaúba-MG
-// vidraçaria em Janaúba, box de vidro Janauba, espelhos sob medida Janaúba, fechamento de sacada Janaúba
+const menu = [
+  { href: '#servicos', texto: 'Serviços' },
+  { href: '#como-funciona', texto: 'Como funciona' },
+  { href: '#duvidas', texto: 'Dúvidas' },
+  { href: '#contato', texto: 'Contato' },
+];
 
-export default function App() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const whatsappUrl = `https://wa.me/5538991276017?text=${encodeURIComponent("Olá! Vim pelo site e gostaria de um orçamento.")}`;
-  const instagramUrl = "https://www.instagram.com/decorjanvidracaria/";
-  const mapsUrl = "https://www.google.com/maps/place/Decorjan+Vidra%C3%A7aria+Katia+cilene/data=!4m2!3m1!1s0x0:0x8b07a74aedc521a3";
-
-  const Logo = ({ scrolled }: { scrolled: boolean }) => (
-    <div className="flex items-center gap-3">
-      <div className="relative w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm overflow-hidden border border-slate-100">
-        <div className="flex items-baseline font-black text-2xl italic tracking-tighter">
-          <span className="text-navy">D</span>
-          <div className="w-[2px] h-8 bg-white rotate-[20deg] z-10 mx-[-2px]"></div>
-          <span className="text-decor-red">V</span>
-        </div>
-      </div>
-      <div className="flex flex-col leading-none">
-        <span className={`font-black text-xl tracking-tight ${scrolled ? 'text-navy' : 'text-white'}`}>DECORJAN</span>
-        <span className={`text-[10px] font-bold tracking-[0.2em] ${scrolled ? 'text-decor-red' : 'text-decor-red'}`}>VIDRAÇARIA</span>
-      </div>
-    </div>
-  );
-  const services = [
-    { title: "Box para Banheiro", icon: <ShieldCheck className="w-6 h-6" />, img: imgBox },
-    { title: "Espelhos Sob Medida", icon: <Sparkles className="w-6 h-6" />, img: imgEspelho },
-    { title: "Fechamento de Sacadas", icon: <Maximize className="w-6 h-6" />, img: imgSacada },
-    { title: "Portas e Janelas Blindex", icon: <Layout className="w-6 h-6" />, img: imgPorta },
-    { title: "Divisória", icon: <ChevronRight className="w-6 h-6" />, img: imgDivisoria },
-    { title: "Fachadas Comerciais", icon: <CheckCircle2 className="w-6 h-6" />, img: imgFachada },
-    { title: "Guarda-corpo e Corrimão", icon: <ShieldCheck className="w-6 h-6" />, img: imgGc },
-    { title: "Forro em PVC", icon: <Layout className="w-6 h-6" />, img: imgPvc },
-    { title: "Persianas", icon: <Menu className="w-6 h-6" />, img: imgPersiana },
-  ];
-
+function IconeWhats({ tamanho = 20 }: { tamanho?: number }) {
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-navy selection:text-white">
-      {/* Navigation */}
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-md py-2' : 'bg-transparent py-4'}`}>
-        <div className="container mx-auto px-6 flex justify-between items-center">
-          <Logo scrolled={scrolled} />
+    <svg width={tamanho} height={tamanho} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </svg>
+  );
+}
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
-            <a href="#home" className={`hover:text-decor-red transition-colors font-medium ${scrolled ? 'text-navy' : 'text-white'}`}>Início</a>
-            <a href="#servicos" className={`hover:text-decor-red transition-colors font-medium ${scrolled ? 'text-navy' : 'text-white'}`}>Serviços</a>
-            <a href="#contato" className={`hover:text-decor-red transition-colors font-medium ${scrolled ? 'text-navy' : 'text-white'}`}>Contato</a>
-            <a 
-              href={whatsappUrl} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="bg-[#25D366] hover:bg-[#1dba58] text-white px-6 py-2 rounded-full font-semibold transition-all shadow-lg hover:scale-105 flex items-center gap-2"
-            >
-              <MessageCircle size={18} />
-              Orçamento
-            </a>
-          </div>
+// Todo botão de WhatsApp abre em nova aba, para a etiqueta de conversão ter tempo de registrar o clique.
+function BotaoWhats({ pedido, className = '', children }: { pedido?: string; className?: string; children: ReactNode }) {
+  return (
+    <a
+      href={whatsapp(pedido)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-whats font-bold text-navy transition-colors hover:bg-whats-dark ${className}`}
+    >
+      {children}
+    </a>
+  );
+}
 
-          {/* Mobile Menu Toggle */}
-          <button className="md:hidden text-navy" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X size={28} className={scrolled ? 'text-navy' : 'text-white'} /> : <Menu size={28} className={scrolled ? 'text-navy' : 'text-white'} />}
+function Logo({ claro = false }: { claro?: boolean }) {
+  return (
+    <span className="flex items-center gap-2 sm:gap-3">
+      <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-xl font-black italic tracking-tighter sm:h-12 sm:w-12 sm:text-2xl">
+        <span className="text-navy">D</span>
+        <span className="text-decor-red">V</span>
+      </span>
+      <span className="flex flex-col leading-none">
+        <span className={`text-base font-black tracking-tight min-[360px]:text-lg sm:text-xl ${claro ? 'text-white' : 'text-navy'}`}>DECORJAN</span>
+        <span className={`text-xs font-bold tracking-widest ${claro ? 'text-white' : 'text-decor-red'}`}>VIDRAÇARIA</span>
+      </span>
+    </span>
+  );
+}
+
+function Cabecalho() {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <header className="sticky top-0 z-50 bg-white shadow-sm">
+      <div className="container mx-auto flex items-center justify-between gap-2 px-3 py-3 min-[360px]:px-4 sm:px-6">
+        <a href="#home"><Logo /></a>
+        <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">
+          {menu.map((m) => (
+            <a key={m.href} href={m.href} className="font-medium text-navy hover:text-decor-red">{m.texto}</a>
+          ))}
+          <a href={loja.fixoLink} className="flex items-center gap-2 font-medium text-navy hover:text-decor-red">
+            <Phone size={18} aria-hidden="true" /> {loja.fixoNumero}
+          </a>
+          <BotaoWhats className="px-6 py-2.5"><IconeWhats tamanho={18} /> Pedir orçamento</BotaoWhats>
+        </nav>
+        <div className="flex items-center gap-1 lg:hidden">
+          <BotaoWhats className="min-h-11 px-3 text-sm min-[360px]:px-4">Orçamento</BotaoWhats>
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center text-navy"
+            aria-label={aberto ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={aberto}
+            aria-controls="menu-celular"
+            onClick={() => setAberto(!aberto)}
+          >
+            {aberto ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
           </button>
         </div>
+      </div>
+      {aberto && (
+        <nav id="menu-celular" aria-label="Menu do celular" className="absolute left-0 top-full w-full bg-white px-6 pb-6 pt-2 shadow-xl lg:hidden">
+          {menu.map((m) => (
+            <a key={m.href} href={m.href} onClick={() => setAberto(false)} className="block border-b border-slate-200 py-3 text-lg font-semibold text-navy">
+              {m.texto}
+            </a>
+          ))}
+          <a href={loja.fixoLink} className="flex items-center gap-2 py-3 text-lg font-semibold text-navy">
+            <Phone size={20} aria-hidden="true" /> Ligar: {loja.fixoNumero}
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}
 
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.div 
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="absolute top-full left-0 w-full bg-white shadow-xl py-6 px-6 flex flex-col gap-4 md:hidden"
-            >
-              <a href="#home" onClick={() => setIsMenuOpen(false)} className="text-navy font-semibold text-lg border-b pb-2">Início</a>
-              <a href="#servicos" onClick={() => setIsMenuOpen(false)} className="text-navy font-semibold text-lg border-b pb-2">Serviços</a>
-              <a href="#contato" onClick={() => setIsMenuOpen(false)} className="text-navy font-semibold text-lg border-b pb-2">Contato</a>
-              <a 
-                href={whatsappUrl} 
-                className="bg-decor-red text-white py-3 rounded-xl font-bold text-center flex items-center justify-center gap-2"
-              >
-                <MessageCircle size={20} />
-                Solicitar Orçamento
-              </a>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-
-      {/* Hero Section */}
-      <section id="home" className="relative min-h-screen flex items-center pt-24 md:pt-20 overflow-hidden">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1920" 
-            alt="Ambiente moderno com vidro" 
-            className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/60 to-transparent"></div>
-        </div>
-
-        <div className="container mx-auto px-6 relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-2xl"
-          >
-            <span className="inline-block bg-decor-red text-white px-4 py-1 rounded-full text-sm font-bold tracking-wider uppercase mb-6">
-              Vidraçaria em Janaúba-MG
-            </span>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
-              Transforme seu ambiente com <span className="text-decor-red">vidro sob medida</span> e acabamento impecável
-            </h1>
-            <p className="text-lg md:text-xl text-slate-200 mb-10 leading-relaxed">
-              Transformamos espaços com soluções modernas em vidraçaria. Qualidade técnica, segurança e design que valoriza seu imóvel.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a 
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#25D366] hover:bg-[#1dba58] text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-xl hover:scale-105 flex items-center justify-center gap-3 group"
-              >
-                Solicitar orçamento no WhatsApp
-                <ArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a 
-                href="#servicos"
-                className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-8 py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center"
-              >
-                Ver Serviços
-              </a>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <motion.div 
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 hidden md:block"
-        >
-          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
-            <div className="w-1 h-2 bg-white rounded-full"></div>
+function Abertura() {
+  return (
+    <section id="home" className="bg-navy text-white">
+      <div className="container mx-auto grid items-center gap-8 px-5 py-8 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:py-10">
+        <div>
+          <p className="mb-4 inline-block rounded-full bg-decor-red px-4 py-1 text-sm font-bold">Vidraçaria em Janaúba-MG</p>
+          <h1 className="mb-4 text-4xl font-bold leading-tight text-balance lg:text-5xl">Box, blindex e sacada sob medida em Janaúba</h1>
+          <p className="mb-6 max-w-xl text-lg leading-relaxed text-slate-100">
+            A Decorjan tem mais de 30 anos de experiência e atende a cidade, a zona rural e a região. Mande uma foto do local e peça seu orçamento.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <BotaoWhats className="min-h-14 px-4 text-base min-[360px]:text-lg sm:px-6"><IconeWhats tamanho={24} /> Pedir orçamento no WhatsApp</BotaoWhats>
+            <a href="#servicos" className="inline-flex min-h-11 items-center justify-center px-4 font-semibold underline underline-offset-4 hover:no-underline">Ver serviços</a>
           </div>
-        </motion.div>
-      </section>
-
-      {/* Stats/Trust Section */}
-      <section className="py-12 bg-navy text-white">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-center max-w-2xl mx-auto">
-            <div>
-              <p className="text-3xl md:text-4xl font-bold text-decor-red mb-1">+ de 30 anos</p>
-              <p className="text-sm text-slate-300 uppercase tracking-widest">Experiência</p>
-            </div>
-            <div>
-              <p className="text-xl md:text-2xl font-bold text-decor-red mb-1 whitespace-nowrap">Atendemos Janaúba e Região</p>
-              <p className="text-sm text-slate-300 uppercase tracking-widest">Referência Regional</p>
-            </div>
-          </div>
+          <p className="mt-3 flex items-center justify-center gap-2 text-sm text-slate-100 sm:justify-start">
+            <Clock size={16} aria-hidden="true" className="shrink-0" /> Seg. a sex., {loja.semana}. Sáb., {loja.sabado}.
+          </p>
         </div>
-      </section>
-
-      {/* Services Section */}
-      <section id="servicos" className="py-24 bg-slate-50">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-navy text-sm font-bold uppercase tracking-[0.3em] mb-4">Nossas Soluções</h2>
-            <h3 className="text-3xl md:text-5xl font-bold text-navy mb-6">Excelência em cada detalhe do seu projeto</h3>
-            <p className="text-slate-600 text-lg">
-              Oferecemos uma linha completa de produtos em vidro e acabamentos para residências e empresas em Janaúba e região.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <motion.div 
-                key={index}
-                whileHover={{ y: -10 }}
-                className="bg-white rounded-2xl overflow-hidden shadow-lg group"
-              >
-                <div className="h-64 overflow-hidden relative">
-                  <img 
-                    src={service.img} 
-                    alt={service.title} 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur p-3 rounded-xl text-navy shadow-lg">
-                    {service.icon}
-                  </div>
-                </div>
-                <div className="p-8">
-                  <h4 className="text-xl font-bold text-navy mb-4">{service.title}</h4>
-                  <p className="text-slate-600 mb-6">
-                    Soluções personalizadas com materiais de alta resistência e design sofisticado para seu ambiente.
-                  </p>
-                  <a 
-                    href={whatsappUrl} 
-                    className="text-decor-red font-bold flex items-center gap-2 hover:gap-3 transition-all"
-                  >
-                    Saber mais <ChevronRight size={18} />
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <img src={boxAlta} width={720} height={864} alt="Box de vidro transparente em banheiro" className="aspect-[4/5] w-full rounded-2xl object-cover" />
+          <img src={portaAlta} width={720} height={864} alt="Porta de vidro de correr em área externa" className="aspect-[4/5] w-full rounded-2xl object-cover lg:mt-8" />
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* Why Choose Us */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-navy text-sm font-bold uppercase tracking-[0.3em] mb-4 text-center lg:text-left">Por que a Decorjan?</h2>
-            <h3 className="text-3xl md:text-5xl font-bold text-navy mb-12 text-center lg:text-left">Compromisso com a qualidade e sua satisfação</h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-              {[
-                { title: "Medição Técnica", desc: "Realizamos medições precisas para garantir o encaixe perfeito." },
-                { title: "Equipe Especializada", desc: "Profissionais treinados e experientes em instalações complexas." },
-                { title: "Materiais Premium", desc: "Trabalhamos apenas com vidros e ferragens de primeira linha." },
-                { title: "Prazos Cumpridos", desc: "Respeitamos seu tempo com entregas e montagens ágeis." }
-              ].map((item, i) => (
-                <div key={i} className="flex gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-decor-red">
-                    <CheckCircle2 size={24} />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-bold text-navy mb-1">{item.title}</h4>
-                    <p className="text-slate-600">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Final Section */}
-      <section id="contato" className="py-24 bg-navy relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-decor-red/10 skew-x-12 translate-x-1/2"></div>
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-6xl font-bold text-white mb-8">Vamos tirar seu projeto do papel?</h2>
-            <p className="text-xl text-slate-300 mb-12">
-              Nossa equipe técnica está pronta para realizar medições e consultoria especializada em sua obra. Transforme sua casa ou empresa com quem entende de vidro.
-            </p>
-            <div className="flex flex-col items-center gap-8">
-              <a 
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-decor-red hover:bg-red-700 text-white px-12 py-6 rounded-full font-bold text-2xl transition-all shadow-2xl hover:scale-105 flex items-center gap-4"
-              >
-                <MessageCircle size={32} />
-                Falar com Especialista agora
-              </a>
-              
-              <div className="flex flex-wrap justify-center gap-10 text-white/80">
-                <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
-                  <Instagram size={24} /> @decorjanvidracaria
-                </a>
-                <div className="flex items-center gap-2">
-                  <MapPin size={24} /> Janaúba-MG
-                </div>
+function Servicos() {
+  return (
+    <section id="servicos" className="bg-slate-50 py-14 lg:py-20">
+      <div className="container mx-auto px-5 sm:px-6">
+        <h2 className="mb-3 text-3xl font-bold text-navy text-balance lg:text-4xl">O que a Decorjan instala em Janaúba e região</h2>
+        <p className="mb-8 max-w-2xl text-lg text-slate-700">Escolha o serviço e o WhatsApp abre com o pedido já escrito.</p>
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {servicos.map((s) => (
+            <li key={s.id} id={s.id} className="grid grid-cols-[5.5rem_1fr] min-[360px]:grid-cols-[7.5rem_1fr] overflow-hidden rounded-2xl bg-white shadow-md md:flex md:flex-col">
+              <img
+                src={s.img[0]}
+                srcSet={`${s.img[0]} 400w, ${s.img[1]} 800w`}
+                sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 240px"
+                alt={s.alt}
+                loading="lazy"
+                decoding="async"
+                className={`h-full w-full object-cover md:h-60 ${s.id === 'espelhos' ? 'object-top' : ''}`}
+              />
+              <div className="flex flex-1 flex-col p-4 md:p-6">
+                <h3 className="mb-1 text-lg font-bold text-navy md:text-xl">{s.titulo}</h3>
+                <p className="mb-3 text-[0.95rem] leading-snug text-slate-700 md:mb-5 md:text-base">{s.texto}</p>
+                <BotaoWhats pedido={s.pedido} className="mt-auto min-h-11 self-start px-4 text-sm md:text-base">
+                  <IconeWhats tamanho={18} /> {s.botao}
+                </BotaoWhats>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
-      {/* Footer */}
-      <footer className="bg-slate-900 text-white pt-20 pb-10">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-            <div className="lg:col-span-1">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="relative w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm overflow-hidden border border-slate-100">
-                  <div className="flex items-baseline font-black text-lg italic tracking-tighter">
-                    <span className="text-navy">D</span>
-                    <div className="w-[1px] h-6 bg-white rotate-[20deg] z-10 mx-[-1px]"></div>
-                    <span className="text-decor-red">V</span>
-                  </div>
-                </div>
-                <div className="flex flex-col leading-none">
-                  <span className="font-black text-xl tracking-tight text-white">DECORJAN</span>
-                  <span className="text-[8px] font-bold tracking-[0.2em] text-decor-red">VIDRAÇARIA</span>
-                </div>
+function ComoFunciona() {
+  return (
+    <section id="como-funciona" className="bg-white py-14 lg:py-20">
+      <div className="container mx-auto px-5 sm:px-6">
+        <h2 className="mb-8 text-3xl font-bold text-navy lg:text-4xl">Como funciona</h2>
+        <ol className="grid gap-6 md:grid-cols-3 md:gap-10">
+          {passos.map((p, i) => (
+            <li key={p.titulo} className="flex gap-4 md:block">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-lg font-bold text-white md:mb-4">{i + 1}</span>
+              <div>
+                <h3 className="mb-1 text-xl font-bold text-navy">{p.titulo}</h3>
+                <p className="text-slate-700">{p.texto}</p>
               </div>
-              <p className="text-slate-400 mb-6">
-                Sua vidraçaria de confiança em Janaúba-MG. Qualidade, sofisticação e segurança para seu ambiente.
+            </li>
+          ))}
+        </ol>
+        <h2 className="mb-8 mt-14 text-3xl font-bold text-navy lg:mt-20 lg:text-4xl">Por que a Decorjan</h2>
+        <ul className="grid gap-6 md:grid-cols-2 md:gap-x-12">
+          {motivos.map((m) => (
+            <li key={m.titulo} className="border-l-4 border-decor-red pl-4">
+              <h3 className="mb-1 text-xl font-bold text-navy">{m.titulo}</h3>
+              <p className="text-slate-700">{m.texto}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Duvidas() {
+  return (
+    <section id="duvidas" className="bg-slate-50 py-14 lg:py-20">
+      <div className="container mx-auto max-w-4xl px-5 sm:px-6">
+        <h2 className="mb-6 text-3xl font-bold text-navy lg:text-4xl">Dúvidas frequentes</h2>
+        {duvidas.map((d) => (
+          <details key={d.p} className="group border-b border-slate-300">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold text-navy [&::-webkit-details-marker]:hidden">
+              {d.p}
+              <ChevronDown size={22} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <p className="pb-5 text-slate-700">{d.r}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Contato() {
+  return (
+    <section id="contato" className="bg-navy py-14 text-white lg:py-20">
+      <div className="container mx-auto grid gap-10 px-5 sm:px-6 lg:grid-cols-2 lg:items-center">
+        <div>
+          <h2 className="mb-4 text-3xl font-bold text-balance lg:text-5xl">Peça seu orçamento</h2>
+          <p className="mb-6 text-lg text-slate-100">Mande uma foto do local e diga o que você precisa. A equipe da loja continua o atendimento pelo WhatsApp.</p>
+          <BotaoWhats className="min-h-14 w-full px-4 text-base min-[360px]:text-lg sm:w-auto sm:px-6"><IconeWhats tamanho={24} /> Pedir orçamento no WhatsApp</BotaoWhats>
+        </div>
+        <ul className="space-y-5 text-lg">
+          <li className="flex gap-3">
+            <MapPin aria-hidden="true" className="mt-1 shrink-0" />
+            <div>
+              <h3 className="font-bold">Loja</h3>
+              <p className="text-slate-100">
+                {loja.rua}<br />{loja.bairro}<br />
+                <a href={loja.mapa} target="_blank" rel="noopener noreferrer" className="inline-block py-2 font-semibold text-white underline underline-offset-4">Ver no mapa</a>
               </p>
-              <div className="flex gap-4">
-                <a href={instagramUrl} className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-decor-red transition-colors">
-                  <Instagram size={20} />
-                </a>
-                <a href={whatsappUrl} className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-decor-red transition-colors">
-                  <MessageCircle size={20} />
-                </a>
-              </div>
             </div>
-
+          </li>
+          <li className="flex gap-3">
+            <Phone aria-hidden="true" className="mt-1 shrink-0" />
             <div>
-              <h4 className="text-lg font-bold mb-6 border-b border-white/10 pb-2">Links Rápidos</h4>
-              <ul className="space-y-4 text-slate-400">
-                <li><a href="#home" className="hover:text-white transition-colors">Início</a></li>
-                <li><a href="#servicos" className="hover:text-white transition-colors">Serviços</a></li>
-                <li><a href="#contato" className="hover:text-white transition-colors">Contato</a></li>
-                <li><a href={whatsappUrl} className="hover:text-white transition-colors">Orçamentos</a></li>
-              </ul>
+              <h3 className="font-bold">Telefone fixo</h3>
+              <p><a href={loja.fixoLink} className="inline-block py-1 underline underline-offset-4">{loja.fixoNumero}</a></p>
             </div>
-
+          </li>
+          <li className="flex gap-3">
+            <Clock aria-hidden="true" className="mt-1 shrink-0" />
             <div>
-              <h4 className="text-lg font-bold mb-6 border-b border-white/10 pb-2">Atendimento</h4>
-              <ul className="space-y-4 text-slate-400">
-                <li className="flex items-start gap-3">
-                  <Clock size={20} className="text-decor-red mt-1" />
-                  <div>
-                    <p className="text-white font-medium">Segunda a Sexta</p>
-                    <p>08:00 às 18:00</p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Clock size={20} className="text-decor-red mt-1" />
-                  <div>
-                    <p className="text-white font-medium">Sábado</p>
-                    <p>08:00 às 12:00</p>
-                  </div>
-                </li>
-              </ul>
+              <h3 className="font-bold">Horário</h3>
+              <p className="text-slate-100">Segunda a sexta, {loja.semana}<br />Sábado, {loja.sabado}</p>
             </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}
 
-            <div>
-              <h4 className="text-lg font-bold mb-6 border-b border-white/10 pb-2">Localização</h4>
-              <ul className="space-y-4 text-slate-400">
-                <li className="flex items-start gap-3">
-                  <MapPin size={20} className="text-decor-red mt-1" />
-                  <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                    Janaúba - MG<br />
-                    Clique para ver no mapa
-                  </a>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Phone size={20} className="text-decor-red mt-1" />
-                  <a href={whatsappUrl} className="hover:text-white transition-colors">
-                    (38) 99127-6017
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
+function Rodape() {
+  return (
+    <footer className="bg-slate-900 pb-28 pt-10 text-slate-200 lg:pb-10">
+      <div className="container mx-auto flex flex-col gap-6 px-5 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <Logo claro />
+        <ul className="flex flex-wrap gap-x-6">
+          <li><a href={whatsapp()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:text-white"><IconeWhats /> {loja.whatsappNumero}</a></li>
+          <li><a href={loja.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:text-white"><Instagram size={20} aria-hidden="true" /> @decorjanvidracaria</a></li>
+          <li><a href="/privacidade.html" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">Política de privacidade</a></li>
+        </ul>
+      </div>
+      <p className="container mx-auto mt-6 px-5 text-sm text-slate-300 sm:px-6">© {new Date().getFullYear()} Decorjan Vidraçaria. {loja.rua}, {loja.bairro}.</p>
+    </footer>
+  );
+}
 
-          <div className="border-t border-white/10 pt-10 text-center text-slate-500 text-sm">
-            <p>&copy; {new Date().getFullYear()} Decorjan Vidraçaria. Todos os direitos reservados.</p>
-            <p className="mt-2">Janaúba - Minas Gerais</p>
-          </div>
-        </div>
-      </footer>
+function AtalhosFixos() {
+  const [visivel, setVisivel] = useState(false);
+  useEffect(() => {
+    const aoRolar = () => setVisivel(window.scrollY > 450);
+    aoRolar();
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    return () => window.removeEventListener('scroll', aoRolar);
+  }, []);
+  if (!visivel) return null;
+  return (
+    <>
+      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-slate-200 bg-white px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+        <BotaoWhats className="min-h-12 flex-1 px-3"><IconeWhats /> Pedir orçamento</BotaoWhats>
+        <a href={loja.fixoLink} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-navy px-4 font-bold text-navy">
+          <Phone size={18} aria-hidden="true" /> Ligar
+        </a>
+      </div>
+      <div className="fixed bottom-8 right-8 z-40 hidden lg:block">
+        <BotaoWhats className="px-6 py-4 shadow-xl"><IconeWhats tamanho={24} /> Pedir orçamento</BotaoWhats>
+      </div>
+    </>
+  );
+}
 
-      {/* Fixed WhatsApp Button */}
-      <a 
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center group"
-        aria-label="Falar no WhatsApp"
-      >
-        <span className="absolute right-full mr-3 bg-white text-slate-900 px-4 py-2 rounded-lg text-sm font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-          Solicitar Orçamento
-        </span>
-        <svg width={32} height={32} viewBox="0 0 24 24" fill="currentColor">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-        </svg>
-      </a>
+export default function App() {
+  // O conteúdo é montado pelo React, então a âncora do endereço (ex.: /#box) precisa ser resolvida depois.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'auto' });
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-white font-sans text-slate-900">
+      <Cabecalho />
+      <main>
+        <Abertura />
+        <Servicos />
+        <ComoFunciona />
+        <Duvidas />
+        <Contato />
+      </main>
+      <Rodape />
+      <AtalhosFixos />
     </div>
   );
 }
